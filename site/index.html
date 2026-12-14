@@ -1,0 +1,88 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>VeyraDB — A local key-value database for Windows and Linux</title>
+<style>
+*{box-sizing:border-box}
+:root{--ink:#102f2a;--green:#00685a;--line:#c7dcd2}
+body{margin:0;background:#f8faf5;color:var(--ink);font:16px/1.55 Arial,sans-serif}
+a{color:inherit;text-underline-offset:4px}
+nav,footer,.bar{display:flex;align-items:center;gap:32px}
+nav,footer,section{max-width:1120px;margin:auto;padding:22px 5%}
+nav a,.cta{text-decoration:none;font-weight:bold;font-size:15px}
+nav a:hover{text-decoration:underline}
+.brand{margin-right:auto;display:flex;gap:10px;align-items:center;font-size:23px;letter-spacing:-1px}
+nav>a:last-child{border:1px solid;border-radius:8px;padding:8px 15px}
+header{text-align:center;padding:70px 18px 0;background:radial-gradient(ellipse at 50% 0%,#f8faf5 25%,transparent 78%),linear-gradient(90deg,#0c604711 1px,transparent 1px),linear-gradient(#0c604711 1px,transparent 1px),linear-gradient(#f8faf5,#b6e4cb);background-size:auto,38px 38px,38px 38px,auto;border-block:1px solid var(--line)}
+.tag,small,code,summary{font:14px/1.6 monospace}
+.tag{color:var(--green);font-weight:bold;letter-spacing:1px}
+h1,h2,h3,p{margin:0}
+h1{font-size:clamp(44px,6.2vw,88px);letter-spacing:-.065em;line-height:1.04;margin:18px 0 22px}
+em{font-family:Georgia,serif;color:var(--green);font-weight:400}
+p,small{color:#47615a}
+header p{max-width:540px;margin:auto;font-size:19px}
+.cta{display:inline-flex;align-items:center;gap:14px;padding:15px 24px;background:var(--green);color:white;border-radius:9px;margin:26px auto 12px;box-shadow:0 3px 0 #094237}
+.cta:hover{background:#10463f}
+small{display:block}
+figure{max-width:880px;margin:52px auto 0;border:7px solid #ffffff85;border-bottom:none;border-radius:20px 20px 0 0;box-shadow:0 -6px 50px #143c3020;overflow:hidden}
+.bar{background:#e6eeea;padding:11px 16px;justify-content:center;position:relative;font:13px monospace}
+.bar:before{content:"";position:absolute;left:18px;background:#579787;width:9px;height:9px;border-radius:100%;box-shadow:16px 0 #82afa0,32px 0 #aec7bf}
+img{width:100%;display:block}
+section{padding-block:80px}
+h2{font-size:clamp(32px,4vw,48px);letter-spacing:-.05em;line-height:1.1;margin:14px 0 35px}
+.grid{display:grid;grid-template-columns:repeat(3,1fr);gap:32px}
+article{border-top:1px solid #8ab7aa;padding-top:20px}
+article code{color:var(--green)}
+h3{margin:18px 0 8px;font-size:22px;letter-spacing:-.04em}
+details{margin-top:40px;border:1px solid var(--line);padding:20px;border-radius:12px}
+summary{cursor:pointer;font-weight:bold}
+details p{margin-top:16px}
+footer{border-top:1px solid var(--line);justify-content:space-between}
+@media(max-width:680px){.grid{grid-template-columns:1fr}nav{gap:12px}.brand{font-size:18px;gap:4px}nav a,small{font-size:12px}nav>a:last-child{padding:6px}header{padding-top:44px}header p{font-size:16px}section{padding-block:46px}.bar{font-size:10px}footer{flex-wrap:wrap}}
+.linux{background:#fff;color:var(--green);box-shadow:inset 0 0 0 1px var(--green)}
+.linux:hover{background:#d7f7e6}
+#download{display:flex;justify-content:center;gap:12px;flex-wrap:wrap;margin:26px 0 16px}
+#download .cta{margin:0}
+@media(max-width:380px){nav{gap:8px;padding-inline:8px}.brand{font-size:16px}}
+</style>
+</head>
+<body>
+<nav>
+<a class="brand" href="#"><svg width="32" height="32" viewBox="0 0 32 32" aria-hidden="true"><path fill="#00685a" d="M0 6h8l8 14L24 6h8L20 28h-8z"/><path fill="#57bd94" d="M10 3h12l-6 11z"/></svg>VeyraDB</a>
+<a href="#features">Features</a><a href="#install">Install</a><a href="#download">Downloads ↓</a>
+</nav>
+<header>
+<div class="tag">● &nbsp; V0.2.0 &nbsp; / &nbsp; WINDOWS + LINUX</div>
+<h1>A tiny database.<br><em>Right on your desktop.</em></h1>
+<p>Store and edit key-value pairs in one local file. Switch between a native editor and a terminal shell, even offline.</p>
+<div id="download">
+<a class="cta" href="veyradb-0.2.0-windows-x64.zip" download>↓ Download for Windows</a>
+<a class="cta linux" href="veyradb-0.2.0-linux-x86_64.tar.gz" download>↓ Download for Linux</a>
+</div>
+<small>Windows x64 · Portable ZIP with Python included</small>
+<small>Linux x86-64 · Requires Python with Tk · <a href="#install">Setup guide</a></small>
+<figure><div class="bar">VeyraDB — data.vdb</div><img src="editor.png" alt="VeyraDB desktop editor showing six keys and a JSON value for project:atlas" width="1040" style="height:auto"></figure>
+</header>
+<section id="features">
+<div class="tag">FEATURES</div>
+<h2>One file, two ways to work.</h2>
+<div class="grid">
+<article><code>01 / DESKTOP</code><h3>Find and edit keys</h3><p>Filter keys as you type, edit multiline text and save with Ctrl+S. Copy values or format JSON before saving.</p></article>
+<article><code>02 / TERMINAL</code><h3>Use the shell</h3><p>Run SET, GET, LIST and DEL on the same data. Refresh the editor to see changes from your terminal.</p></article>
+<article><code>03 / STORAGE</code><h3>Keep data local</h3><p>The Rust engine saves small datasets to a binary file on your machine. Each write replaces the previous snapshot.</p></article>
+</div>
+<details id="install" open><summary>Installation guide</summary>
+<h3>Windows x64</h3>
+<p>Extract the whole ZIP to a writable folder. Open <code>VeyraDB.exe</code>. Keep the runtime folder beside it. For the terminal, run <code>.\veyra-cli.exe cli</code> from that folder in PowerShell.</p>
+<p>This unsigned build was tested under Wine on Linux. Native Windows testing is pending.</p>
+<h3>Linux x86-64</h3>
+<p>Download and extract the archive into a writable folder. Open a terminal there and run <code>./veyradb</code> for the desktop or <code>./veyradb cli</code> for the shell.</p>
+<p>Use glibc 2.39 or newer and libgcc. The editor also needs Python 3.9+ with Tk. On Ubuntu 24.04 install <code>python3-tk</code>.</p>
+<p>VeyraDB reads <code>data.vdb</code> in the current directory. Keep backups and avoid storing secrets in this unencrypted file.</p>
+<p><a href="SHA256SUMS" download>Download SHA-256 checksum</a></p></details>
+</section>
+<footer><strong>VeyraDB · 0.2.0</strong><a href="#">Back to top ↑</a></footer>
+<script>document.querySelectorAll('a[href="#install"]').forEach(a=>a.onclick=()=>document.querySelector('details').open=true)</script>
+</body></html>

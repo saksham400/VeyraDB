@@ -1,0 +1,9 @@
+#!/bin/sh
+set -eu
+cd "$(dirname "$0")"
+if ! command -v cargo >/dev/null && [ -x /workspace/.veyra-tools/cargo/bin/cargo ]; then
+    export CARGO_HOME=/workspace/.veyra-tools/cargo
+    export RUSTUP_HOME=/workspace/.veyra-tools/rustup
+    export PATH="$CARGO_HOME/bin:$PATH"
+fi
+exec cargo run --locked -- "$@"
